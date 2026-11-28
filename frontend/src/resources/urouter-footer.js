@@ -3,12 +3,12 @@
   'use strict';
   if (window.txTaxiUrouterFooter) return;
   window.txTaxiUrouterFooter = true;
-  const key = 'tx_taxi_urouter_hidden';
   const configured = document.currentScript?.dataset.chain;
   const chains = new Set(['btc','eth','xmr','ltc','bch','dash','doge','ton']);
   const hostChain = location.hostname.split('.')[0];
   const chain = chains.has(hostChain) ? hostChain : configured;
   if (!chains.has(chain)) return;
+  const key = `tx_taxi_urouter_hidden_${chain}`;
   const ref = location.hostname === 'lightning.btc.tx.taxi' ? 'lightning-btc' : location.hostname === 'masterchain.ton.tx.taxi' ? 'masterchain-ton' : chain;
   const labels = {en:'Hide forever',es:'Ocultar para siempre',fr:'Masquer définitivement',de:'Dauerhaft ausblenden',it:'Nascondi per sempre',pt:'Ocultar para sempre',nl:'Voorgoed verbergen',ru:'Скрыть навсегда',uk:'Приховати назавжди',pl:'Ukryj na zawsze',cs:'Skrýt navždy',sk:'Skryť navždy',sl:'Skrij za vedno',hr:'Sakrij zauvijek',sr:'Сакриј заувек',ro:'Ascunde definitiv',hu:'Elrejtés végleg',da:'Skjul permanent',sv:'Dölj permanent',fi:'Piilota pysyvästi',nb:'Skjul permanent',no:'Skjul permanent',tr:'Kalıcı olarak gizle',ar:'إخفاء نهائيًا',fa:'برای همیشه پنهان کن',he:'הסתר לצמיתות',zh:'永久隐藏',ja:'今後表示しない',ko:'다시 표시하지 않기',id:'Sembunyikan selamanya',vi:'Ẩn vĩnh viễn',th:'ซ่อนถาวร',hi:'हमेशा के लिए छिपाएँ',ne:'सधैँका लागि लुकाउनुहोस्',ka:'სამუდამოდ დამალვა',mk:'Сокриј засекогаш',lt:'Slėpti visam laikui',el:'Οριστική απόκρυψη'};
   let hidden = false, failed = false, scheduled = 0;
@@ -38,8 +38,8 @@
     for (const footer of root.querySelectorAll('app-global-footer footer')) {
       if (footer.previousElementSibling?.hasAttribute('data-urouter-footer')) continue;
       const wrap=document.createElement('aside');wrap.setAttribute('data-urouter-footer','');wrap.setAttribute('aria-label','uRouter');
-      const link=document.createElement('a');link.href=`https://urouter.net/?ref=${ref}-tx-taxi`;link.target='_blank';link.rel='sponsored noopener noreferrer';
-      const img=document.createElement('img');img.alt='uRouter — from the makers of tx.taxi';img.width=728;img.height=90;img.loading='lazy';img.decoding='async';
+      const link=document.createElement('a');link.href=`https://urouter.net/?ref=${ref}-tx-taxi`;link.target='_blank';link.rel='noopener noreferrer';
+      const img=document.createElement('img');img.alt='uRouter — from the makers of tx.taxi';img.loading='lazy';img.decoding='async';
       img.addEventListener('error',()=>{failed=true;remove();},{once:true});
       img.src=`/resources/urouter/urouter-${chain}.gif`;
       const button=document.createElement('button');button.type='button';
