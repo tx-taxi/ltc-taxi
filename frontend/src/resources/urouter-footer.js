@@ -38,7 +38,7 @@
     for (const footer of root.querySelectorAll('app-global-footer footer')) {
       if (footer.previousElementSibling?.hasAttribute('data-urouter-footer')) continue;
       const wrap=document.createElement('aside');wrap.setAttribute('data-urouter-footer','');wrap.setAttribute('aria-label','uRouter');
-      const link=document.createElement('a');link.href=`https://urouter.net/?ref=${ref}-tx-taxi`;link.target='_blank';link.rel='noopener noreferrer';
+      const link=document.createElement('a');link.href=`https://urouter.net/?ref=${ref}-tx-taxi`;link.target=matchMedia('(hover: none) and (pointer: coarse)').matches?'_self':'_blank';link.rel='noopener noreferrer';
       const img=document.createElement('img');img.alt='uRouter — from the makers of tx.taxi';img.loading='lazy';img.decoding='async';
       img.addEventListener('error',()=>{failed=true;remove();},{once:true});
       img.src=`/resources/urouter/urouter-${chain}.gif`;
@@ -52,7 +52,7 @@
   function start() {
     if (saved()) {dismiss();return;}
     const style=document.createElement('style');style.dataset.urouterFooterStyle='';
-    style.textContent=`[data-urouter-footer]{display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box;width:calc(100% - 32px);max-width:728px;margin:32px auto 0;padding:0;clear:both}[data-urouter-footer]>a{display:block;width:100%;line-height:0}[data-urouter-footer] img{display:block;width:100%;height:auto;aspect-ratio:728/90;border:0}[data-urouter-footer]>button{appearance:none;display:block;align-self:center;border:0;background:none;color:var(--secondary-text,#9ca3af);font:inherit;font-size:11px;line-height:16px;padding:4px 8px;margin:0;cursor:pointer;opacity:.7}[data-urouter-footer]>button:hover{opacity:1;text-decoration:underline}[data-urouter-footer]>button:focus-visible,[data-urouter-footer]>a:focus-visible{outline:2px solid var(--primary,#ffcf00);outline-offset:3px}@media print{[data-urouter-footer]{display:none}}`;
+    style.textContent=`[data-urouter-footer]{display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box;width:calc(100% - 32px);max-width:728px;margin:32px auto 0;padding:0;clear:both}[data-urouter-footer]>a{display:block;width:100%;line-height:0;touch-action:manipulation}[data-urouter-footer] img{display:block;width:100%;height:auto;aspect-ratio:728/90;border:0}[data-urouter-footer]>button{appearance:none;display:block;align-self:center;border:0;background:none;color:var(--secondary-text,#9ca3af);font:inherit;font-size:11px;line-height:16px;padding:4px 8px;margin:0;cursor:pointer;opacity:.7}[data-urouter-footer]>button:hover{opacity:1;text-decoration:underline}[data-urouter-footer]>button:focus-visible,[data-urouter-footer]>a:focus-visible{outline:2px solid var(--primary,#ffcf00);outline-offset:3px}@media print{[data-urouter-footer]{display:none}}`;
     document.head.append(style);mount();observer.observe(document.body,{childList:true,subtree:true});
   }
   addEventListener('storage',event=>{if(event.key===key)sync();});
